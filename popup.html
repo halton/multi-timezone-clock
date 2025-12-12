@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Timezone Clock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>🌍 World Clocks</h1>
+    <div class="search-container">
+      <input
+        type="text"
+        id="timezone-search"
+        placeholder="Search timezone..."
+        autocomplete="off"
+        aria-label="Search for timezone">
+      <div id="autocomplete-dropdown" class="hidden" role="listbox"></div>
+    </div>
+  </header>
+
+  <main id="clocks-container" role="main">
+    <!-- Clock cards will be dynamically inserted here -->
+  </main>
+
+  <div id="empty-state" class="hidden">
+    <p>No timezones selected.</p>
+    <p class="hint">Search above to add one!</p>
+  </div>
+
+  <script src="timezone-data.js"></script>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

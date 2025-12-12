@@ -1,0 +1,288 @@
+/* CSS Variables for Dark Theme */
+:root {
+  --primary-bg: #1e1e1e;
+  --secondary-bg: #2d2d2d;
+  --card-bg: #2d2d2d;
+  --card-hover: #353535;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-hint: #666666;
+  --accent: #4a9eff;
+  --accent-hover: #3a8eef;
+  --border: #404040;
+  --remove-btn: #ff4444;
+  --remove-btn-hover: #ff6666;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --input-bg: #252525;
+  --input-border: #404040;
+  --input-focus: #4a9eff;
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 400px;
+  min-height: 200px;
+  max-height: 600px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Header Styles */
+header {
+  position: sticky;
+  top: 0;
+  background-color: var(--primary-bg);
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+/* Search Container */
+.search-container {
+  position: relative;
+}
+
+#timezone-search {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#timezone-search:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.1);
+}
+
+#timezone-search::placeholder {
+  color: var(--text-hint);
+}
+
+/* Autocomplete Dropdown */
+#autocomplete-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background-color: var(--secondary-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px var(--shadow);
+  z-index: 101;
+}
+
+#autocomplete-dropdown.hidden {
+  display: none;
+}
+
+.autocomplete-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  border-bottom: 1px solid var(--border);
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.selected {
+  background-color: var(--card-hover);
+}
+
+.autocomplete-item-label {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.autocomplete-item-region {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* Main Clock Container */
+#clocks-container {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Clock Card Styles */
+.clock-card {
+  position: relative;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.clock-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.clock-card.removing {
+  animation: slideOut 0.2s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Remove Button */
+.remove-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.remove-btn:hover {
+  background-color: var(--remove-btn);
+  color: var(--text-primary);
+}
+
+.remove-btn:active {
+  transform: scale(0.95);
+}
+
+/* Timezone Label */
+.timezone-label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  padding-right: 32px;
+}
+
+/* Time Display */
+.time {
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+/* Date Display */
+.date {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Empty State */
+#empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-secondary);
+}
+
+#empty-state.hidden {
+  display: none;
+}
+
+#empty-state p {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+#empty-state .hint {
+  color: var(--text-hint);
+  font-size: 13px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Accessibility: Focus Indicators */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Loading State (optional) */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Error Message (optional) */
+.error-message {
+  background-color: var(--remove-btn);
+  color: var(--text-primary);
+  padding: 12px;
+  margin: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}

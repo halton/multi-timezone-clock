@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+
+# Build artifacts (keep dist for easy loading)
+*.zip
+
+# Temporary files
+*.log
+*.tmp
